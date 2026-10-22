@@ -13,7 +13,7 @@
 {% csrf_token %}
 <div class="form-group">
     <textarea name="peptides" rows="10" placeholder="YPFPGPIPN" class="tools-form-raw-text-input" data-hj-allow="true">{% if data.peptides %}{{data.peptides}}{% endif %}</textarea><br/>
-    <p>Enter a peptide sequence or multiple sequences, or upload a simple text file of peptide sequences. To preform the query click the "Search DB" button. <a href="#" id="loadFileLink">load from a text file</a> | <a href="{% static 'peptide/example/multiple_peptide_example.txt' %}" target="_blank">Example</a></p>
+    <p>Enter a peptide sequence or multiple sequences, or upload a simple text file of peptide sequences. To perform the query, click the "Search DB" button. <a href="#" id="loadFileLink">load from a text file</a> | <a href="{% static 'peptide/example/multiple_peptide_example.txt' %}" target="_blank">Example</a></p>
     <input type="file" name="inputfile" id="hiddenFileInput" />
 </div>
 
