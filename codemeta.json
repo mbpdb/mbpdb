@@ -1,0 +1,92 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Milk Bioactive Peptide Database (MBPDB)",
+  "description": "Curated database of bioactive peptides derived from milk proteins of any species, compiled from the scientific literature. Supports exact and homology search of peptide sequences, including the results of peptidomics analyses, against records carrying the parent protein, species, reported bioactive function, potency where measured, and the source citation. Provides the PepEx peptide explorer.",
+  "codeRepository": "https://github.com/mbpdb/mbpdb",
+  "issueTracker": "https://github.com/mbpdb/mbpdb/issues",
+  "url": "https://mbpdb.nws.oregonstate.edu/",
+  "developmentStatus": "active",
+  "applicationCategory": "Bioinformatics",
+  "dateModified": "2026-12-04",
+  "programmingLanguage": [
+    {
+      "@type": "ComputerLanguage",
+      "name": "Python"
+    }
+  ],
+  "runtimePlatform": "Django",
+  "keywords": [
+    "bioactive peptides",
+    "milk",
+    "peptidomics",
+    "functional annotation",
+    "database",
+    "mass spectrometry"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Søren D-H.",
+      "familyName": "Nielsen",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Arla Foods Ingredients"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Robert L.",
+      "familyName": "Beverly",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Oregon State University"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Yunyao",
+      "familyName": "Qu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Oregon State University"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "David C.",
+      "familyName": "Dallas",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Oregon State University"
+      }
+    }
+  ],
+  "maintainer": {
+    "@type": "Person",
+    "givenName": "Russell F.",
+    "familyName": "Kuhfeld",
+    "@id": "https://orcid.org/0000-0002-4065-9729",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Oregon State University"
+    }
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "Oregon State University"
+  },
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "identifier": "https://doi.org/10.1016/j.foodchem.2017.04.056",
+    "name": "Milk bioactive peptide database: A comprehensive database of milk protein-derived bioactive peptides and novel visualization",
+    "datePublished": "2017",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "Food Chemistry"
+    }
+  },
+  "relatedLink": [
+    "https://bio.tools/mbpdb"
+  ]
+}

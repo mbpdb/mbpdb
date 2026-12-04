@@ -1,0 +1,78 @@
+cff-version: 1.2.0
+message: "If you use MBPDB, please cite the database papers below."
+title: "Milk Bioactive Peptide Database (MBPDB)"
+abstract: "Curated database of bioactive peptides derived from milk proteins of any species, compiled from the scientific literature. Supports exact and homology search of peptide sequences, including the results of peptidomics analyses, against records carrying the parent protein, species, reported bioactive function, potency where measured, and the source citation."
+type: software
+authors:
+  - family-names: Nielsen
+    given-names: Søren D-H.
+    affiliation: "Arla Foods Ingredients"
+  - family-names: Beverly
+    given-names: Robert L.
+    affiliation: "Oregon State University"
+  - family-names: Qu
+    given-names: Yunyao
+    affiliation: "Oregon State University"
+  - family-names: Dallas
+    given-names: David C.
+    affiliation: "Oregon State University"
+contact:
+  - family-names: Kuhfeld
+    given-names: Russell F.
+    orcid: "https://orcid.org/0000-0002-4065-9729"
+    affiliation: "Oregon State University"
+repository-code: "https://github.com/mbpdb/mbpdb"
+url: "https://mbpdb.nws.oregonstate.edu/"
+keywords:
+  - bioactive peptides
+  - milk
+  - peptidomics
+  - functional annotation
+  - database
+preferred-citation:
+  type: article
+  title: "Milk bioactive peptide database: A comprehensive database of milk protein-derived bioactive peptides and novel visualization"
+  doi: 10.1016/j.foodchem.2017.04.056
+  journal: "Food Chemistry"
+  volume: 232
+  start: 673
+  end: 682
+  year: 2017
+  authors:
+    - family-names: Nielsen
+      given-names: Søren D.
+    - family-names: Beverly
+      given-names: Robert L.
+    - family-names: Qu
+      given-names: Yunyao
+    - family-names: Dallas
+      given-names: David C.
+references:
+  - type: article
+    title: "Bioactive milk peptides: an updated comprehensive overview and database"
+    doi: 10.1080/10408398.2023.2240396
+    journal: "Critical Reviews in Food Science and Nutrition"
+    volume: 64
+    issue: 31
+    start: 11510
+    end: 11529
+    year: 2024
+    authors:
+      - family-names: Nielsen
+        given-names: Søren Drud-Heydary
+      - family-names: Liang
+        given-names: Ningjian
+      - family-names: Rathish
+        given-names: Harith
+      - family-names: Kim
+        given-names: Bum Jin
+      - family-names: Lueangsakulthai
+        given-names: Jiraporn
+      - family-names: Koh
+        given-names: Jeewon
+      - family-names: Qu
+        given-names: Yunyao
+      - family-names: Schulz
+        given-names: Hans-Jörg
+      - family-names: Dallas
+        given-names: David C.
