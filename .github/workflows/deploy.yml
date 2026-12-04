@@ -25,7 +25,7 @@ jobs:
 
     steps:
     - name: Checkout to the branch
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: Azure Login
       uses: azure/login@v3
