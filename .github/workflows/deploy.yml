@@ -33,7 +33,7 @@ jobs:
         creds: ${{ secrets.MBPDBCONTAINER_AZURE_CREDENTIALS_UPDATED }}
 
     - name: Build and push container image to registry
-      uses: azure/container-apps-deploy-action@v1
+      uses: azure/container-apps-deploy-action@v2
       with:
         appSourcePath: .
         registryUrl: docker.io
