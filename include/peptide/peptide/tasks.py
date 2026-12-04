@@ -126,9 +126,9 @@ def pepdb_search_tsv_line_manual(writer, q, peptide, peptide_option, seqsim, mat
                     append_with_titnum(ad, ref.additional_details, titnum)
                 if ref.ic50 != '' and ref.ic50 is not None:
                     append_with_titnum(ic, str(ref.ic50), titnum)
-                if ref.inhibition_type != '':
+                if ref.inhibition_type:
                     append_with_titnum(it, ref.inhibition_type, titnum)
-                if ref.inhibited_microorganisms != '':
+                if ref.inhibited_microorganisms:
                     append_with_titnum(im, ref.inhibited_microorganisms, titnum)
                 if ref.ptm != '':
                     append_with_titnum(ptms, ref.ptm, titnum)

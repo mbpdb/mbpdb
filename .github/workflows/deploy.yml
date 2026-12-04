@@ -1,0 +1,83 @@
+name: Deploy Django Container to Azure
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  # The deploy never starts unless the test suite passes on this commit.
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  build-and-deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    #env:
+    #  GITHUB_PAT: ${{ secrets.MY_GITHUB_PAT }}
+    
+    services:
+      redis:
+        image: redis:latest
+        ports:
+          - 6379:6379
+
+    steps:
+    - name: Checkout to the branch
+      uses: actions/checkout@v5
+
+    - name: Azure Login
+      uses: azure/login@v3
+      with:
+        creds: ${{ secrets.MBPDBCONTAINER_AZURE_CREDENTIALS_UPDATED }}
+
+    - name: Build and push container image to registry
+      uses: azure/container-apps-deploy-action@v1
+      with:
+        appSourcePath: .
+        registryUrl: docker.io
+        registryUsername: ${{ secrets.MBPDBCONTAINER_REGISTRY_USERNAME }}
+        registryPassword: ${{ secrets.MBPDBCONTAINER_REGISTRY_PASSWORD }}
+        containerAppName: mbpdbcontainer
+        resourceGroup: COH_MBPDB_RG
+        imageToBuild: mbpdb/mbpdb:latest
+        dockerfilePath: Dockerfile
+        targetPort: 8000
+        ingress: external
+        environmentVariables: |
+          DJANGO_SETTINGS_MODULE=peptide.settings
+          PYTHONPATH=/app/include/peptide
+          WEBSITES_PORT=8000
+          WEBSITES_CONTAINER_START_TIME_LIMIT=1800
+          GITHUB_PAT=${{ secrets.MY_GITHUB_PAT }}
+          DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}
+          DJANGO_ALLOWED_HOSTS=${{ secrets.DJANGO_ALLOWED_HOSTS }}
+          DJANGO_CORS_ORIGINS=${{ secrets.DJANGO_CORS_ORIGINS }}
+          DJANGO_CSRF_ORIGINS=${{ secrets.DJANGO_CSRF_ORIGINS }}
+          DJANGO_SUPERUSER_USERNAME=${{ secrets.DJANGO_SUPERUSER_USERNAME }}
+          DJANGO_SUPERUSER_EMAIL=${{ secrets.DJANGO_SUPERUSER_EMAIL }}
+          DJANGO_SUPERUSER_PASSWORD=${{ secrets.DJANGO_SUPERUSER_PASSWORD }}
+          
+    - name: Update environment variables
+      run: |
+        az containerapp update \
+          --name mbpdbcontainer \
+          --resource-group COH_MBPDB_RG \
+          --container-name mbpdbcontainer \
+          --set-env-vars \
+          "DJANGO_SETTINGS_MODULE=peptide.settings" \
+          "PYTHONPATH=/app/include/peptide" \
+          "WEBSITES_PORT=8000" \
+          "WEBSITES_CONTAINER_START_TIME_LIMIT=1800" \
+          "GITHUB_PAT=${{ secrets.MY_GITHUB_PAT }}" \
+          "DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" \
+          "DJANGO_ALLOWED_HOSTS=${{ secrets.DJANGO_ALLOWED_HOSTS }}" \
+          "DJANGO_CORS_ORIGINS=${{ secrets.DJANGO_CORS_ORIGINS }}" \
+          "DJANGO_CSRF_ORIGINS=${{ secrets.DJANGO_CSRF_ORIGINS }}" \
+          "DJANGO_SUPERUSER_USERNAME=${{ secrets.DJANGO_SUPERUSER_USERNAME }}" \
+          "DJANGO_SUPERUSER_EMAIL=${{ secrets.DJANGO_SUPERUSER_EMAIL }}" \
+          "DJANGO_SUPERUSER_PASSWORD=${{ secrets.DJANGO_SUPERUSER_PASSWORD }}"
+
+    - name: Apply health probe configuration
+      run: ./deploy/apply-probes.sh
