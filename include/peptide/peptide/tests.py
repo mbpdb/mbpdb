@@ -102,3 +102,14 @@ class PepdbAddCsvBulkTest(TestCase):
         _, msgs = self._run(rows)
         self.assertEqual(Submission.objects.filter(peptide='A.B').count(), 1)
         self.assertEqual(Submission.objects.get(peptide='A.B').intervals, '3-5')
+
+
+class CeleryBrokerConfigTest(TestCase):
+    """The celery app must use settings.CELERY_BROKER_URL, not a value baked
+    into celery.py (Celery 5.7 lets a Celery(broker=...) argument override
+    the settings, which sent every search to a nonexistent 'redis' host)."""
+
+    def test_broker_url_comes_from_settings(self):
+        from django.conf import settings
+        from .celery import app
+        self.assertEqual(app.conf.broker_url, settings.CELERY_BROKER_URL)
