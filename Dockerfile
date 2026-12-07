@@ -35,6 +35,18 @@ RUN apt-get update && apt-get install -y \
     && useradd -r -s /sbin/nologin celery_user \
     && rm -rf /var/lib/apt/lists/*
 
+# Redis here is only the in-container celery broker/result backend and the
+# Django cache; it starts empty on every cold start, so there is nothing to
+# persist. Debian's default config still snapshots to disk (save 3600 1 ...)
+# with stop-writes-on-bgsave-error yes: once a background save fails (e.g. the
+# fork hits the container's memory limit), Redis keeps answering reads but
+# rejects every write with MISCONF. That broke every peptide search with a 500
+# (task submit and cache.set are writes) while the page and progress polling
+# still loaded. Turn persistence off entirely; later directives override the
+# defaults earlier in the file.
+RUN printf '\n# MBPDB: ephemeral broker/cache, no persistence\nsave ""\nappendonly no\nstop-writes-on-bgsave-error no\n' \
+    >> /etc/redis/redis.conf
+
 # Set the working directory
 WORKDIR /app
 
