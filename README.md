@@ -68,4 +68,10 @@ If you use MBPDB in your research, please cite:
 
 ---
 
+## License
+
+Released under the [MIT License](LICENSE). The bundled site theme in `include/peptide/peptide/static/peptide/theme/` is third-party code under its own [Apache License 2.0](include/peptide/peptide/static/peptide/theme/LICENSE).
+
+---
+
 Developed by the [Dallas Lab](http://www.dallaslab.org) at **Oregon State University**
